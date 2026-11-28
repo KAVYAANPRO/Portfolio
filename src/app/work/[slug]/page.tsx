@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowUpRight, MoveLeft } from 'lucide-react';
 import { getProject, projects } from '@/data/projects';
@@ -21,7 +22,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const structured = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: project.title, description: project.summary, creator: { '@type': 'Person', name: 'Kavyaan Peswani' } };
   return <main className={`case-page accent-${project.accent}`}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, '\\u003c') }} />
-    <header className="case-nav"><Link href="/#work" className="case-back"><MoveLeft size={17} /> All work</Link><Link href="/" className="brand" aria-label="Kavyaan Peswani home">KP<span className="brand-dot">.</span></Link><span className="mono case-counter">CASE / {project.index}</span></header>
+    <header className="case-nav"><Link href="/#work" className="case-back"><MoveLeft size={17} /> All work</Link><Link href="/" className="brand" aria-label="Kavyaan Peswani home"><Image src="/brand/kp-mark.svg" alt="" width={42} height={42}/></Link><span className="mono case-counter">CASE / {project.index}</span></header>
     <section className="case-hero"><div className="case-heading"><p className="eyebrow">SELECTED WORK / {project.index}</p><h1>{project.title}</h1><p className="case-lede">{project.statement}</p><div className="case-meta"><span>{project.category}</span>{project.status && <span>{project.status}</span>}</div></div><ProjectVisual project={project} large /></section>
     <section className="case-body"><div><p className="eyebrow">THE IDEA</p><h2>At the intersection of curiosity and use.</h2></div><div><p>{project.summary}</p><div className="case-focus"><span className="eyebrow">FOCUS AREAS</span>{project.focus.map(item => <span key={item}>{item}</span>)}</div>{project.technologies.length > 0 && <div className="case-focus"><span className="eyebrow">TECHNOLOGIES</span>{project.technologies.map(item => <span key={item}>{item}</span>)}</div>}<div className="case-links">{project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16}/></a>}{project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={16}/></a>}</div></div></section>
     <Link href={`/work/${next.slug}`} className="next-project"><span className="eyebrow">NEXT PROJECT</span><strong>{next.title}</strong><ArrowUpRight aria-hidden="true" /></Link>

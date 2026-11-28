@@ -4,5 +4,6 @@ out/
 .vercel/
 .logs/
 *.tsbuildinfo
+tmp/
 .env*
 !.env.example

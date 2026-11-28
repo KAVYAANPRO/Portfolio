@@ -1,3 +1,35 @@
+# V4 progress
+
+Last updated: 2026-11-28 (Asia/Calcutta)
+Current phase: V4 brand and opening/hero implementation.
+Stable rollback commit: `f471a95ece48eff709cc28cc63327e5188b0a021` on `origin/main` (V3 sculpture).
+
+## V4 milestones
+- [x] Read V4 prompt and all 11 PDF pages; confirm six concept visuals are embedded
+- [x] Confirm separate asset folder is absent and receive user direction to use PDF-embedded images
+- [x] Record revised direction in `INSTRUCTION.md` and this file before code changes
+- [x] Extract six PDF concept assets and trace the angular KP mark into SVG/favicon variants (visual QA pending)
+- [ ] Replace processor opening/hero with particle identity and ribbon/poster composition
+- [ ] Replace curiosity bar with six meaningful scroll stages
+- [ ] Rework capabilities into interactive linked clusters
+- [ ] Add verified hackathon routes without publishing private certificate data
+- [ ] Integrate concept motorsport artwork with clear simulated-data labeling
+- [ ] Visually inspect first frame, hero, sections, routes, mobile; fix issues
+- [ ] Run lint, typecheck, build, and local HTTP verification
+- [ ] Commit/push only after QA; keep localhost:3000 running
+
+## Current evidence and limits
+- PDF page images 1–6 are 512×512 embedded rasters. Pages 7–9 include certificate/event images; inspect privacy before publication.
+- The V4 brief names `logo-transparent.png`, but that separate transparent file is absent. The PDF contains a logo concept image. SVG tracing is the available path.
+- Keep existing product screenshots and personal contact data. No new image generation.
+
+## Exact next steps
+1. Finish brand integration and replace processor opening/hero with particle identity and ribbon/poster composition.
+2. Implement curiosity, capabilities, hackathons, motorsport; document extracted assets.
+3. Run browser QA and build; update this file with actual results and remaining issues.
+
+---
+
 # Progress
 
 Last updated: 2026-11-28 (Asia/Calcutta)
