@@ -1,36 +1,30 @@
-# V4 creative direction — current source of truth (2026-11-28)
+# Project Signature — Final Creative & Technical Source of Truth
 
-The user supplied `UPDATED_CODEX_PROMPT.md` and `PORTFOLIO_DESIGN_PACK.pdf` and explicitly approved using images embedded in the PDF because the separate asset folder is unavailable. This V4 direction supersedes the old processor sculpture and all earlier rocket concepts. Preserve the existing cream/orange editorial portfolio, its project screenshots, contact information, and working sections. Extract the six concept images from PDF pages 1–6; these are user-supplied generated concepts, not factual photographs. Do not generate new imagery. Create a clean SVG from the angular KP logo reference. Use the opening artwork as visual guidance for a short, skippable GPU particle logo reveal. Use the hero artwork as a poster/fallback and attempt a quality parametric twisted ribbon; keep the poster if live geometry is visually worse. Replace the curiosity bottom bar with six semantic stages, capabilities KP box/static rings with interactive technology clusters, and motorsport abstract drawing with the supplied concept image labeled as such. Add dedicated routes only for hackathons with verified details, excluding Craftathon and keeping AmdavadHacks separate as a planned initiative. Never expose private school or contact details from certificates. Update `PROGRESS.md` through each major task; visually inspect and run lint, types, and build. The PDF images are 512×512, so treat enlargement carefully. No separate `portfolio_assets` ZIP exists in Downloads.
+Last revised: 2026-11-28. Read `PROGRESS.md` for the current implementation and verification state before editing.
 
-# Kavyaan Peswani portfolio — source of truth
+## Creative Direction
+**SIGNATURE — An Independent Builder's Digital Experience**
 
-Last revised: 2026-11-28. Read `PROGRESS.md` for the actual implementation state before editing.
+This final direction supersedes all earlier instructions requiring standalone rocket launches, robotic arms, procedural Three.js sculptures, particle intros, or forced loading overlays.
 
-## Objective and latest creative direction
-Build an exhibition-quality, cinematic portfolio for Kavyaan Peswani, an India-based student, AI developer, software builder, hackathon participant, and aspiring entrepreneur. Preserve the existing cream, burnt-orange, and near-black editorial website, its navigation, sections, content, case studies, and supplied assets. The latest user directive replaces every earlier rocket/robot-arm opening. **The Architecture of Ideas** is a 2–3 second, skippable close-up of a precision-engineered computational sculpture. Titanium-like rails, warm ceramic, glass, orange internal light, mechanical components, and purposeful assembly should feel like an industrial design exhibition. The same WebGL object persists into the hero on a single canvas. Returning visitors see a shorter sequence; reduced-motion, motion-off, deep-link, or unsupported-WebGL visitors get the page immediately. There is no rocket, launch platform, explosion, or stock imagery in the final direction.
+The site opens immediately into an art-directed editorial hero on warm ivory (`#F5F0E7`), paper white (`#FFFCF5`), ink black (`#141310`), burnt orange (`#D94B16`), and muted stone (`#A49A8C`). Every section is designed so its static composition is complete, legible, and balanced without requiring JavaScript or WebGL. Motion (CSS `@media (prefers-reduced-motion: no-preference)`, Motion, and GSAP + ScrollTrigger with Lenis) is strictly progressive enhancement.
 
-The hero keeps oversized `KAVYAAN PESWANI`, `Developer. Builder. Entrepreneur.`, `Building what doesn't exist yet.`, Explore my work, and Let's connect. The sculpture balances the type on desktop and sits above it on mobile. The rest of the site retains About, capabilities, five selected projects, achievements, vision, interests, contact, terminal, command palette, and quality settings. Never invent facts, awards, metrics, links, dates, product functionality, or Kavyaan's likeness. The five project screenshots and fallback character artwork were supplied by the user. Do not generate product imagery.
+## Architecture & Key Files
+- `src/app/layout.tsx` & `src/app/signature.css`: Core editorial design system, typography (`Space Grotesk`, `DM Sans`, monospace labels), responsive grid, and reduced-motion-safe entrance choreography.
+- `src/components/BrandMark.tsx` & `public/brand/kp-mark*.svg`, `src/app/icon.svg`: Consistent geometric KP monogram (dark, light, orange, horizontal lockup, and favicon).
+- `src/components/Portfolio.tsx`:
+  - **Hero**: Integrated editorial composition with `public/design-v4/hero.png`, KP mark, `KAVYAAN PESWANI.`, `Independent developer. Creative technologist. Ambitious builder.`, and **Ideas into reality.**
+  - **01 Curiosity**: Six interactive progression chapters (`Curiosity → Experimentation → Engineering → Building → Competition → Entrepreneurship`) paired with `public/design-v4/curiosity.png`.
+  - **02 Capabilities (The Builder's Toolkit)**: Accessible `tablist` across six engineering categories with an interactive SVG constellation diagram, technology chips, and clickable related project links.
+  - **03 Selected Work**: Sticky editorial product exhibition with authentic screenshots in `public/projects/` and dedicated `/work/[slug]` case-study routes.
+  - **04 Built Under Pressure**: Clickable hackathon archive with desktop hover/focus preview card and dedicated `/hackathons/[slug]` field-note routes, plus `AmdavadHacks` presented separately as an organizing initiative.
+  - **05 Vision** & **06 Things That Make Me Curious**: Motorsport editorial feature (`public/design-v4/motorsport.png` labeled as concept art / illustrative telemetry), music, and gaming/tech panels.
+  - **07 Contact & Utilities**: Email, copy action, social links, `⌘K` command palette, motion settings dialog, and simulated KP terminal.
+- `src/data/*`: All personal facts, project records, skills, social links, and verified hackathon records. Never invent metrics, team members, or private certificate PII.
 
-## Stack and versions
-Next.js 16.4.6 App Router, React 19.3.1, strict TypeScript 5.9.3, Tailwind CSS 4.3.5, Three.js 0.187.0, React Three Fiber 9.8.2, Drei 10.7.9, GSAP 3.15.1, Motion 14.14.0, Lenis 1.3.29, Lucide 1.82.0, and local Fontsource packages. See `package-lock.json` for the exact pinned graph. No backend, paid service, or secret is required. Static routes and five case studies build on Vercel.
-
-## Structure and conventions
-`src/app` contains routes, metadata, CSS, sitemap, robots, and 404. `src/components/Portfolio.tsx` owns the semantic site, navigation, and interactive controls. `src/components/scene/SignatureExperience.tsx` owns the single persistent WebGL canvas, intro choreography, and sculpture. `src/components/ProjectVisual.tsx` displays supplied images. `src/data` contains typed personal/profile, projects, achievements, skills, and social content. `public/projects` holds supplied screenshots; `public/hero/maker-reference.webp` is a fallback visual. `ASSET_MANIFEST.md` records provenance. Keep personal facts and URLs in data, not rendering logic. Use semantic sections, a proper heading hierarchy, visible focus, text alternatives, and plain accessible controls. The terminal must simulate only the listed commands and never execute visitor input.
-
-## Design system
-`src/app/globals.css` supplies base layout and components; `src/app/warm.css` supplies the cream/orange art direction and signature experience. `DESIGN_SYSTEM.md` lists colors, typography, timing, and spacing. Use Space Grotesk display, DM Sans body, mono technical labels, generous whitespace, fine rules, minimal corner rounding, and restrained film texture. Prioritize material fidelity and legible typography over visual effect count. Avoid blue/purple gradients, glassmorphism cards, generic particles, and unrelated decorative shapes.
-
-## Motion and rendering
-The opening uses one `Canvas` which switches from fixed overlay to the hero scene without unmounting. Its GSAP progress drives camera pullback, assembly alignment, and typography reveal. No artificial loading wait. The hero is usable before WebGL starts; static fallback remains available. Scroll stays native; Lenis only smooths wheel input when motion is enabled. ScrollTrigger effects revert on cleanup. The sculpture reacts subtly to pointer and scroll and pauses its render loop when off-screen. DPR and shadow/glass quality follow Auto/Ultra/High/Balanced/Low settings; favor Vega 8 and mobile performance. Respect `prefers-reduced-motion` and the manual motion toggle. Dispose listeners, timelines, and WebGL resources on unmount. Investigate context-loss recovery if testing reveals a failure.
-
-## Responsive and accessibility
-Desktop uses an asymmetric editorial composition. Mobile has distinct scale, position, and masking for the sculpture, large readable type, stacked touch-friendly actions, and no horizontal overflow. Essential content is HTML, never only in canvas. Provide semantic image alt text, keyboard navigation, skip link, accessible menu/dialog controls, strong contrast, metadata, Open Graph, sitemap, robots, favicon, and branded 404. Audio must not autoplay.
-
-## Assets and content rules
-Project screenshots map to AmdavadHacks, REAM AI, Convoy, AI-Powered ATS, and Staffroom AI. Missing demo and project repository links stay absent until supplied. The two listed third-place hackathon results are user-supplied; do not add unverified details. No personal photograph was provided. Keep the public email and social URLs in `src/data/socials.ts` and `src/data/profile.ts`. No copyrighted music, footage, or Formula 1 branding is embedded. Record any new external 3D asset source, creator, license, and attribution in `ASSET_MANIFEST.md` before use.
-
-## Tests and commands
-Run `npm install`, `npm run dev` for local development, `npm run typecheck`, `npm run lint`, and `npm run build`. For production preview, run `npm run build` then `npm run start -- --hostname localhost --port 3000`. Test 1920×1080, 2560×1440, 1366×768, 1440×900, 768×1024, 390×844, and 360×800 where possible. Visually inspect first frame, assembly, hero, hero-to-about, projects, and mobile. Check browser console, skip, reduced motion, keyboard access, no overflow, link integrity, and server HTTP 200. Report measured results, not hypothetical Lighthouse scores.
-
-## Decisions, constraints, and completion
-The repository began empty. Local Git was initialized and the user supplied `https://github.com/KAVYAANPRO/Portfolio` as the destination. Commit `65af3f9` is a previous working version with the now-rejected rocket; use it only as a rollback checkpoint. Preserve working implementations when making further changes. The user asked to keep the site running at `localhost:3000`; bind to localhost only. Do not push unrelated user changes or secrets. Completion requires the new intro and hero to be visually coherent, responsive, performant, accessible, verified in a browser, successfully built, documented, and present in the supplied repository if authentication permits. `PROGRESS.md` must state actual unfinished work and exact next steps. Future agents must read `AGENTS.md`, this file, and `PROGRESS.md` before modifying the project.
+## Commands
+- `npm run dev` — local development
+- `npm run typecheck` — TypeScript check
+- `npm run lint` — ESLint check
+- `npm run build` — production build
+- `npm run start -- --hostname localhost --port 3000` — local production server

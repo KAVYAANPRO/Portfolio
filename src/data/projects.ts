@@ -23,7 +23,7 @@ export const projects: Project[] = [
     category: 'Entrepreneurship / Community / Events',
     summary: 'A student focused hackathon initiative based in Ahmedabad, bringing developers, innovators and aspiring entrepreneurs together.',
     statement: 'A place for ambitious student builders to meet, make and move ideas forward.',
-    focus: ['Developer community', 'Hackathons', 'Entrepreneurship'], technologies: [], image: '/projects/amdavadhacks.png', imageAlt: 'AmdavadHacks website preview with an orange and cream hackathon announcement',
+    focus: ['Developer community', 'Hackathons', 'Entrepreneurship'], technologies: [], demo: 'https://hacksamdavad.vercel.app', image: '/projects/amdavadhacks.png', imageAlt: 'AmdavadHacks website preview with an orange and cream hackathon announcement',
   },
   {
     slug: 'ream-ai', title: 'REAM AI', index: '02', accent: 'blue',
@@ -51,7 +51,7 @@ export const projects: Project[] = [
     category: 'AI / Education Technology',
     summary: 'An education focused AI initiative exploring intelligent tools and workflow improvements for teachers.',
     statement: 'Making more room for the human side of teaching.',
-    focus: ['Teachers', 'Education', 'AI'], technologies: [], status: 'Exploration', image: '/projects/staffroom-ai.png', imageAlt: 'Staffroom education website preview with teacher-focused product introduction',
+    focus: ['Teachers', 'Education', 'AI'], technologies: [], status: 'Exploration', demo: 'https://stafroom.onrender.com', image: '/projects/staffroom-ai.png', imageAlt: 'Staffroom education website preview with teacher-focused product introduction',
   },
 ];
 
