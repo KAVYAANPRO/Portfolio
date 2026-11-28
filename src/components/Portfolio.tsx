@@ -18,7 +18,7 @@ import { ProjectVisual } from './ProjectVisual';
 
 type Quality = 'Auto' | 'Ultra' | 'High' | 'Balanced' | 'Low';
 type RenderQuality = Exclude<Quality, 'Auto'>;
-const LaunchIntro = dynamic(() => import('./intro/LaunchIntro').then(module => module.LaunchIntro), { ssr: false });
+const SignatureExperience = dynamic(() => import('./scene/SignatureExperience').then(module => module.SignatureExperience), { ssr: false });
 const navItems = [
   { id: 'about', label: 'About' }, { id: 'capabilities', label: 'Capabilities' }, { id: 'work', label: 'Work' },
   { id: 'achievements', label: 'Achievements' }, { id: 'beyond', label: 'Beyond' }, { id: 'contact', label: 'Contact' },
@@ -64,6 +64,8 @@ export function Portfolio() {
   const [quality, setQuality] = useState<Quality>('Auto');
   const [autoQuality, setAutoQuality] = useState<RenderQuality>('Balanced');
   const [imageReady, setImageReady] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
+  const [webglAvailable, setWebglAvailable] = useState(false);
   const [motionEnabled, setMotionEnabled] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -87,8 +89,10 @@ export function Portfolio() {
     const savedQuality = localStorage.getItem('kp-quality') as Quality | null;
     if (savedQuality && qualityOptions.includes(savedQuality)) setQuality(savedQuality);
     setAutoQuality(detectQuality());
+    const canRender3D = supportsWebGL();
+    setWebglAvailable(canRender3D);
     const deepLink = Boolean(window.location.hash && window.location.hash !== '#home');
-    setIntroActive(!introPlayedSinceLoad && !reduced && supportsWebGL() && localStorage.getItem('kp-motion') !== 'off' && !deepLink);
+    setIntroActive(!introPlayedSinceLoad && !reduced && canRender3D && localStorage.getItem('kp-motion') !== 'off' && !deepLink);
     setIntroResolved(true);
     }, 0);
     return () => window.clearTimeout(timer);
@@ -144,10 +148,10 @@ export function Portfolio() {
   const openTerminal = () => { closeOverlays(); setTerminalOpen(true); };
   const visibleSocials = socials.filter(social => social.href);
 
-  const finishIntro = () => { introPlayedSinceLoad = true; setIntroActive(false); };
+  const finishIntro = useCallback(() => { introPlayedSinceLoad = true; setIntroActive(false); }, []);
 
-  return <>{introActive && <>{introResolved && <LaunchIntro quality={qualityLevel} onComplete={finishIntro}/>} {!introResolved && <div className="launch-blank" aria-hidden="true"/>}</>}
-  <div inert={introActive} className={`site ${motionEnabled ? '' : 'motion-off'} ${signal ? 'signal-active' : ''}`}>
+  return <>{!introResolved && <div className="launch-blank" aria-hidden="true"/>}{introResolved && webglAvailable && <SignatureExperience intro={introActive} quality={qualityLevel} motion={motionEnabled} onComplete={finishIntro} onReady={() => setSceneReady(true)}/>}
+  <div inert={introActive} className={`site ${motionEnabled ? '' : 'motion-off'} ${signal ? 'signal-active' : ''} ${sceneReady ? 'scene-ready' : ''}`}>
     <a href="#main" className="skip-link">Skip to content</a>
     <div className="grain" aria-hidden="true" />
     <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
@@ -161,10 +165,10 @@ export function Portfolio() {
 
     <main id="main">
       <section id="home" className="hero" aria-labelledby="hero-title">
-        <div className="hero-stage" aria-hidden="true" onPointerMove={event => { if (event.pointerType !== 'mouse' || !motionEnabled) return; const bounds = event.currentTarget.getBoundingClientRect(); event.currentTarget.style.setProperty('--hero-px', `${(event.clientX - bounds.left - bounds.width / 2) * .016}px`); event.currentTarget.style.setProperty('--hero-py', `${(event.clientY - bounds.top - bounds.height / 2) * .012}px`); }} onPointerLeave={event => { event.currentTarget.style.setProperty('--hero-px', '0px'); event.currentTarget.style.setProperty('--hero-py', '0px'); }}><div className="stage-radial"/><div className={`static-figure ${imageReady ? 'figure-hidden' : ''}`}><span>KP<span>.</span></span><small>MADE TO MAKE</small></div><div className={`hero-reference ${imageReady ? 'hero-reference-ready' : ''}`}><Image src="/hero/maker-reference.webp" width={1459} height={796} alt="" priority unoptimized onLoad={() => setImageReady(true)}/></div><div className="stage-grid"/><div className="stage-vignette"/></div>
+        <div className="hero-stage" aria-hidden="true"><div className="stage-radial"/>{!sceneReady && <><div className={`static-figure ${imageReady ? 'figure-hidden' : ''}`}><span>KP<span>.</span></span><small>MADE TO MAKE</small></div><div className={`hero-reference ${imageReady ? 'hero-reference-ready' : ''}`}><Image src="/hero/maker-reference.webp" width={1459} height={796} alt="" priority onLoad={() => setImageReady(true)}/></div></>}<div className="stage-grid"/><div className="stage-vignette"/></div>
         <div className="hero-topline"><span>INDEPENDENT BUILDER / INDIA</span><span className="hero-index">PORTFOLIO — 2026</span></div>
         <div className="hero-content"><div className="hero-kicker"><span className="live-point"/> IDEAS INTO INTERFACES. CURIOSITY INTO CODE.</div><h1 id="hero-title"><span>KAVYAAN</span><span>PESWANI<span className="hero-period">.</span></span></h1><div className="hero-bottom"><div><p className="hero-role">Developer. Builder. Entrepreneur.</p><p className="hero-headline">Building what doesn&apos;t exist yet.</p></div><div className="hero-ctas"><MagneticLink href="#work" variant="solid">Explore my work <ArrowUpRight size={17}/></MagneticLink><MagneticLink href="#contact">Let&apos;s connect <ArrowUpRight size={17}/></MagneticLink></div></div></div>
-        <div className="hero-footer"><a href="#about" className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={16}/></a><span className="scene-status" role="status">{imageReady ? 'VISUAL READY' : 'LOADING VISUAL'}<span className="status-line"/></span><button type="button" className="coordinates" onClick={() => setSignal(value => !value)} aria-label="Toggle hidden signal">23° 01′ N / 72° 35′ E</button></div>
+        <div className="hero-footer"><a href="#about" className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={16}/></a><span className="scene-status" role="status">{sceneReady ? 'FORM / 001' : 'PREPARING FORM'}<span className="status-line"/></span><button type="button" className="coordinates" onClick={() => setSignal(value => !value)} aria-label="Toggle hidden signal">23° 01′ N / 72° 35′ E</button></div>
       </section>
 
       <div className="maker-marquee" aria-hidden="true"><div><span>IDEATE</span><i>✳</i><span>ENGINEER</span><i>✳</i><span>EXPERIMENT</span><i>✳</i><span>BUILD</span><i>✳</i><span>IDEATE</span><i>✳</i><span>ENGINEER</span><i>✳</i><span>EXPERIMENT</span><i>✳</i><span>BUILD</span><i>✳</i></div></div>

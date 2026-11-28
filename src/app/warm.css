@@ -82,21 +82,7 @@ body{background:var(--bg);color:var(--text)}em{color:var(--orange)}:focus-visibl
 @media(max-width:600px){.hero{min-height:max(820px,100svh)}.hero h1{font-size:16.5vw}.hero-stage .scene-canvas{opacity:1;transform:translateX(4%);width:110%}.stage-vignette{background:linear-gradient(0deg,#f7f2e9 0%,transparent 35%),linear-gradient(90deg,#f7f2e9dc,transparent 80%)}.static-figure{right:-4%;top:20%;height:49%;opacity:.8}.static-figure.figure-hidden{opacity:0}.hero-kicker{color:#674d3d}.hero-ctas .button{background:#fff9f1}.hero-ctas .button-solid{background:var(--orange);color:#fff}.hero-footer{border-color:var(--line)}.work-gallery:has(.work-feature:not(:has(.project-visual))) .project-row{grid-template-columns:35px 1fr 20px}.work-gallery:has(.work-feature:not(:has(.project-visual))) .project-row h3{font-size:37px}.project-row:hover,.project-row.selected{padding-left:0;background:transparent}.project-mobile-visual .project-visual{height:auto;aspect-ratio:1.72}.contact-socials a{border-color:#fff7ee8a}.case-hero .project-visual{height:auto;aspect-ratio:1.7}.case-hero .project-visual img{object-fit:contain}}
 @media(prefers-reduced-motion:reduce){.hero-kicker,.hero h1>span,.hero-bottom,.hero-footer,.scene-canvas,.maker-marquee>div{animation:none!important}}
 
-/* Opening film: a NASA Saturn V model, assembly, ignition, launch, arrival. */
-.launch-blank,.launch-intro{position:fixed;inset:0;z-index:1000;background:#191715}
-.launch-intro{overflow:hidden;color:#f8f0e6;font-family:'Space Grotesk',sans-serif}
-.launch-canvas{position:absolute;inset:0}
-.launch-canvas canvas{display:block}
-.launch-grain{position:absolute;inset:0;pointer-events:none;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");mix-blend-mode:screen}
-.launch-top,.launch-bottom{position:absolute;left:clamp(22px,4.2vw,82px);right:clamp(22px,4.2vw,82px);z-index:2;display:flex;align-items:center;justify-content:space-between;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.2em}
-.launch-top{top:clamp(24px,5vh,62px);color:#e6cfbc}.launch-top span:last-child{color:#bd9c83}
-.launch-bottom{bottom:clamp(38px,7vh,80px);align-items:end}.launch-bottom>div{display:flex;flex-direction:column;gap:11px}
-.launch-phase{color:#fb8e54}.launch-caption{font:400 clamp(19px,2.7vw,37px) 'Space Grotesk',sans-serif;letter-spacing:-.045em;color:#f7ecdf}
-.launch-skip{color:#f9e5d5;background:#352c28aa;border:1px solid #b9805c8c;padding:15px 18px;cursor:pointer;letter-spacing:.13em;transition:background .25s,border-color .25s,transform .25s}.launch-skip:hover{background:#a94724;border-color:#f0a677;transform:translateY(-3px)}.launch-skip:focus-visible{outline:2px solid #ffae70;outline-offset:4px}.launch-skip span{color:#ff9656;margin-left:17px}
-.launch-progress{position:absolute;z-index:3;bottom:0;left:0;right:0;height:3px;background:#ee6a31;transform-origin:left}
-.launch-flash{position:absolute;inset:0;z-index:4;background:#f7f2e9;opacity:0;pointer-events:none}.launch-departing .launch-flash{animation:launchToDaylight .58s ease-in forwards}
-@keyframes launchToDaylight{0%{opacity:0}45%{opacity:.15}100%{opacity:1}}
-@media(max-width:600px){.launch-top span:last-child{display:none}.launch-caption{max-width:270px;font-size:22px}.launch-bottom{align-items:end;gap:12px}.launch-skip{padding:12px;font-size:9px;white-space:nowrap}}
+.launch-blank{position:fixed;inset:0;z-index:1000;background:#262824}
 
 /* Kavyaan's supplied character reference is cropped in CSS, preserving the original image. */
 .hero-reference{--hero-scale:.82;position:absolute;z-index:2;right:clamp(40px,8vw,160px);top:9%;width:390px;height:746px;overflow:hidden;opacity:0;transform-origin:top right;transform:translate3d(var(--hero-px,0px),var(--hero-py,0px),0) scale(var(--hero-scale));transition:opacity .7s,transform .45s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(22px 24px 26px #7e432831)}
@@ -112,3 +98,42 @@ body{background:var(--bg);color:var(--text)}em{color:var(--orange)}:focus-visibl
 /* Keep actions clear of the portrait on desktop and give the mobile figure its own space. */
 @media(min-width:701px){.hero-bottom{max-width:720px;flex-wrap:wrap;justify-content:flex-start;gap:24px}.hero-ctas{margin-left:0}}
 @media(max-width:600px){.hero-kicker{max-width:205px}.hero-reference{top:13%}.hero-content{position:relative;z-index:5}}
+
+/* THE ARCHITECTURE OF IDEAS — one canvas travels from opening to hero. */
+.site{position:relative;z-index:2}
+.hero{background:transparent}
+.signature-shell{position:absolute;inset:0 auto auto 0;width:100%;height:100svh;min-height:740px;overflow:hidden;background:#f7f2e9;z-index:1;transition:background-color .75s cubic-bezier(.18,.7,.2,1)}
+.signature-canvas{position:absolute;inset:0;touch-action:auto}
+.signature-shell canvas{display:block}
+.signature-hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#f7f2e9 0%,#f7f2e9c9 23%,transparent 52%),linear-gradient(0deg,#f7f2e9 0%,transparent 18%,transparent 88%,#f7f2e948)}
+.site.scene-ready .hero-stage{display:none}
+.signature-intro{position:fixed;z-index:1002;min-height:0;height:100svh;background:#252724;animation:signatureDaybreak 2.75s linear both}
+.signature-intro.signature-returning{animation-duration:1.45s}
+@keyframes signatureDaybreak{0%,48%{background:#252724}75%{background:#675f52}100%{background:#f7f2e9}}
+.signature-intro-ui{position:absolute;inset:0;pointer-events:none;color:#f8f3eb;z-index:2;font-family:'Space Grotesk',sans-serif}
+.signature-intro-top,.signature-intro-bottom{position:absolute;left:clamp(22px,4vw,75px);right:clamp(22px,4vw,75px);display:flex;align-items:center;justify-content:space-between;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.2em}
+.signature-intro-top{top:clamp(24px,5vh,56px)}
+.signature-intro-bottom{bottom:clamp(28px,5vh,60px)}
+.signature-intro-bottom button{pointer-events:auto;border:1px solid #e8d8c766;background:#20211f55;color:inherit;padding:13px 17px;font:inherit;letter-spacing:inherit;cursor:pointer;transition:background .25s,transform .25s}
+.signature-intro-bottom button:hover{background:#cf5b2e;transform:translateY(-2px)}
+.signature-intro-bottom button:focus-visible{outline:2px solid #f18a53;outline-offset:4px}
+.signature-intro-identity{position:absolute;left:clamp(22px,4vw,75px);bottom:clamp(105px,14vh,170px);opacity:0;transform:translateY(30px);transition:opacity .6s,transform .7s cubic-bezier(.15,.8,.2,1)}
+.signature-revealed .signature-intro-identity{opacity:1;transform:translateY(0)}
+.signature-intro-identity>span{font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.23em;color:#f4a46d}
+.signature-intro-identity strong{display:block;margin:14px 0;font-size:clamp(62px,9vw,155px);line-height:.78;letter-spacing:-.09em;font-weight:600}
+.signature-intro-identity strong span{color:#f17438}
+.signature-intro-identity p{font-size:clamp(18px,2vw,27px);letter-spacing:-.04em}
+.signature-intro-progress{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#e46635;transform-origin:left;transition:transform 1.4s}
+.signature-revealed .signature-intro-ui{color:#29231e}
+.signature-revealed .signature-intro-identity>span{color:#aa4c27}
+.signature-revealed .signature-intro-bottom button{background:#f7f1e8bd;border-color:#b58e77}
+.hero-content{position:relative;z-index:3}
+.hero h1{max-width:850px}
+.hero-topline,.hero-footer{position:relative;z-index:3}
+@media(max-width:1050px){.signature-hero:after{background:linear-gradient(90deg,#f7f2e9dd 0%,transparent 67%),linear-gradient(0deg,#f7f2e9 0%,transparent 24%)}}
+@media(max-width:700px){.signature-shell{min-height:820px}.signature-intro{min-height:0}.signature-hero:after{background:linear-gradient(0deg,#f7f2e9 0%,#f7f2e9b8 23%,transparent 50%),linear-gradient(90deg,#f7f2e981,transparent 75%)}.signature-intro-top span:last-child{display:none}.signature-intro-identity{bottom:130px}.signature-intro-identity strong{font-size:17vw}.signature-intro-identity p{font-size:17px}.signature-intro-bottom{font-size:8px}.signature-intro-bottom>span{max-width:140px;line-height:1.5}.hero-content{z-index:3}}
+@media(prefers-reduced-motion:reduce){.signature-intro{animation:none}.signature-shell{transition:none}.signature-intro-identity{transition:none}}
+
+@media(max-width:700px){.signature-hero .signature-canvas{mask-image:linear-gradient(#000 0%,#000 31%,transparent 45%)}}
+
+.signature-shell~.site .hero-index{display:none}

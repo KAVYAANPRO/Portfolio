@@ -3,9 +3,8 @@
 | Asset | Source / permission | Status |
 | --- | --- | --- |
 | KP monogram and favicon | Original SVG authored in this repository | Integrated |
-| Saturn V 3D rocket | [NASA Science 3D Resource](https://science.nasa.gov/3d-resources/saturn-v/), NASA/Michael D. Carbajal; public NASA 3D resource, 905 KB GLB at `public/models/saturn-v.glb` | Integrated in opening; NASA credit retained in this manifest |
-| Robotic arm, finishing collar, launch environment | Original procedural Three.js geometry in `src/components/intro/LaunchIntro.tsx` | Integrated |
-| Hero maker character | User-supplied reference image, optimized to `public/hero/maker-reference.webp` | Integrated as 2D artwork; no likeness claim |
+| Architecture of Ideas sculpture | Original procedural Three.js geometry and materials in `src/components/scene/SignatureExperience.tsx` | Integrated in the opening and hero; no external 3D model |
+| Hero maker character | User-supplied reference image, optimized to `public/hero/maker-reference.webp` | Retained as a static fallback when WebGL is unavailable; no likeness claim |
 | Fonts | Space Grotesk and DM Sans via Fontsource (SIL OFL 1.1), with system fallback | Installed |
 | Portrait of Kavyaan | User supplied only | Missing; omit |
 | AmdavadHacks screenshot | User supplied screenshot, stored in `public/projects/amdavadhacks.png` | Integrated |
