@@ -2,7 +2,7 @@
 
 Last updated: 2026-11-28 (Asia/Calcutta)
 Current phase: final QA and repository delivery for **The Architecture of Ideas**.
-Estimate: 11 of 12 major implementation milestones complete; repository delivery remains.
+Estimate: 12 of 12 major implementation milestones complete; optional performance and accessibility profiling remains for future refinement.
 
 ## Milestones
 - [x] Inspect the earlier portfolio, preserve its cream/orange identity, content, navigation, and case studies
@@ -17,7 +17,7 @@ Estimate: 11 of 12 major implementation milestones complete; repository delivery
 - [x] Verify seven viewport sizes have no horizontal overflow and the browser error log is empty
 - [x] Run `npm run lint` and production build after the new scene implementation
 - [x] Rebuild after the final fallback visibility patch; restart and verify localhost:3000
-- [ ] Commit and push the final version to the user-supplied GitHub repository if authentication permits
+- [x] Commit and push the final version to the user-supplied GitHub repository
 
 ## Current implementation
 - `src/components/scene/SignatureExperience.tsx` contains the original procedural sculpture, lights, physical materials, active camera, assembly motion, intro UI, quality-dependent DPR/shadows, off-screen render suspension, and pointer/scroll response.
@@ -29,7 +29,7 @@ Estimate: 11 of 12 major implementation milestones complete; repository delivery
 - No external 3D asset or generated image is used for the sculpture. Geometry and materials are original source code; no new dependency was installed.
 - The user-supplied `public/hero/maker-reference.webp` is retained only as a fallback. The NASA model and earlier launch file were deleted.
 - The production server binds only to `localhost:3000`; the final build is running as PID 59568 and returned HTTP 200.
-- Existing local Git root commit `65af3f9f2e3339743cbfb561975cdb29047bf9a6` is a rollback point containing the old rocket. It has not been pushed.
+- Git commit `3b16aa478daf0c11c147f312b63f97f173ef7967` contains the final sculpture overhaul and was pushed to `origin/main`. Earlier commit `65af3f9` remains a rollback point containing the rejected rocket.
 
 ## Verification and limits
 - `npm run lint`: passed after the sculpture and mobile composition. Targeted ESLint on the changed TSX files passed after the fallback patch.
@@ -39,8 +39,9 @@ Estimate: 11 of 12 major implementation milestones complete; repository delivery
 - Reduced-motion emulation, actual FPS/memory, keyboard-only skip, and WebGL context-loss recovery were not measured. The code includes reduced-motion bypass, visible skip, quality presets, and off-screen pause; do not claim benchmark scores.
 - The sculpture is a deliberate machined artifact with a dark central aperture. Further art direction could still deepen the glass/metal fidelity; avoid adding complexity without visual QA.
 
-## Next steps
-1. Stage/check diff, commit, configure `origin`, and push to `https://github.com/KAVYAANPRO/Portfolio` if credentials permit.
-2. Record the Git commit/ref or specific blocker here. Do not mark source delivery complete prematurely.
+## Next steps for future refinement
+1. Run measured FPS/memory and Lighthouse audits on the target Vega 8 laptop and a real mobile device; tune materials or shadow budget if needed.
+2. Test keyboard-only skip, reduced-motion emulation, and WebGL context loss in a browser automation environment with those controls.
+3. Continue visual art direction only with side-by-side browser captures; preserve the current functioning scene and content.
 
-Last stable Git commit: `65af3f9f2e3339743cbfb561975cdb29047bf9a6` (prior working version; latest changes uncommitted).
+Last stable Git commit: `3b16aa478daf0c11c147f312b63f97f173ef7967` (final sculpture implementation pushed to `origin/main`).
