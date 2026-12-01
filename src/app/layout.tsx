@@ -9,19 +9,43 @@ import '@fontsource/dm-sans/600.css';
 import './signature.css';
 import { getSiteUrl } from '@/lib/site-url';
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  metadataBase: new URL(getSiteUrl()),
+  metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: '/',
+  },
   title: {
     default: 'Kavyaan Peswani — Independent Developer & Creative Technologist',
     template: '%s — Kavyaan Peswani',
   },
   description:
-    'Kavyaan Peswani builds AI-powered applications, software products, and developer experiences. Explore selected work, hackathon field notes, and capabilities.',
+    'Official portfolio of Kavyaan Peswani — independent developer, creative technologist, and builder in Ahmedabad, India. Explore REAM AI, Convoy, Staffroom AI, AmdavadHacks, and hackathon field notes.',
+  keywords: [
+    'Kavyaan Peswani',
+    'Kavyaan',
+    'Independent Developer',
+    'Creative Technologist',
+    'AmdavadHacks',
+    'REAM AI',
+    'Staffroom AI',
+    'Convoy',
+    'Ahmedabad Developer',
+  ],
+  authors: [{ name: 'Kavyaan Peswani', url: siteUrl }],
+  creator: 'Kavyaan Peswani',
   openGraph: {
     type: 'website',
-    title: 'Kavyaan Peswani',
-    description: 'Ideas into reality.',
+    url: siteUrl,
+    title: 'Kavyaan Peswani — Independent Developer & Creative Technologist',
+    description: 'Ideas into reality. Explore selected work, hackathon field notes, and capabilities.',
     siteName: 'Kavyaan Peswani',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Kavyaan Peswani — Independent Developer & Creative Technologist',
+    description: 'Ideas into reality. Explore selected work, hackathon field notes, and capabilities.',
   },
   robots: { index: true, follow: true },
 };
